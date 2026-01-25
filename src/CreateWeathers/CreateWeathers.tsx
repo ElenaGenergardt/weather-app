@@ -1,8 +1,8 @@
-// const weatherInitialState = {
-// error: undefined.
-// currentWeather: undefined,
-// weatherData: []
-// }
+// // const weatherInitialState = {
+// // error: undefined.
+// // currentWeather: undefined,
+// // weatherData: []
+// // }
 
 import { CITY_FORM_VALUE } from "./types"
 import { useAppDispatch } from "store/hooks"
@@ -33,17 +33,17 @@ export default function CreateWeathers() {
   return (
     <FormStyle onSubmit={formik.handleSubmit}>
       <InputContainer>
-        <Input
-          id=""
-          name={CITY_FORM_VALUE.CITY}
-          placeholder="  Enter city"
-          value={formik.values[CITY_FORM_VALUE.CITY]}
-          onChange={formik.handleChange}
-        />
-        <Button type="submit" name="Search">
-          Search
-        </Button>
-      </InputContainer>
+       <Input
+            id={CITY_FORM_VALUE.CITY}
+            name={CITY_FORM_VALUE.CITY}
+            placeholder="Enter city"
+            value={formik.values[CITY_FORM_VALUE.CITY]}
+            onChange={formik.handleChange}>
+         </Input>
+          <Button type="submit" name="Search">Search</Button>
+     </InputContainer>
     </FormStyle>
   )
 }
+
+
