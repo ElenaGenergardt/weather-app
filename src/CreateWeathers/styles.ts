@@ -2,7 +2,7 @@ import styled from "@emotion/styled";
 export const FormStyle = styled.form`
   display: flex;
  justify-content: center;
-  margin-top: 100px;
+ 
 `;
 
 export const InputContainer = styled.div`
@@ -24,7 +24,7 @@ background-color: #3f51b5;
 
 `;
 export const Input = styled.input`
-background-color: rgba(0, 0, 0, 0.4);
+background-color:rgba (211, 211, 211, 1);
 caret-color: black;
 border-radius: 40px;
 height: 40px;
