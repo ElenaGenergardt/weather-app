@@ -1,40 +1,58 @@
-import { createAppSlice } from "store/createAppSlice"
-import { type weatherInitialState } from "./types"
-import { PayloadAction } from "@reduxjs/toolkit"
-import { currentWeather } from "Layout/types"
+import { createAppSlice } from "store/createAppSlice";
+import { PayloadAction } from "@reduxjs/toolkit";
+import { currentWeather } from "Layout/types";
+import  {type weatherInitialState} from "./types"
 
 
-const weatherInitialState:  weatherInitialState  = {
+
+const weatherInitialState: weatherInitialState = {
   error: undefined,
   currentWeather: undefined,
-  weatherData:[],
-  city:  "",
+  weatherData:  [],
+
 };
 
-export const weatherSlice  = createAppSlice({
+export const weatherSlice = createAppSlice({
   name: "WEATHER_CARD",
   initialState: weatherInitialState,
-  reducers:{
-    setCity: (state, action : PayloadAction<string>)=> {state.city = action.payload},
-    personCard: (state: weatherInitialState, action: PayloadAction<currentWeather>) => {
+  reducers: {
+
+
+    // Новый экшен для одной карточки
+    setCurrentWeather: (state, action: PayloadAction<currentWeather>) => {
+      state.currentWeather = action.payload;
+    },
+
+    // Можно оставить для истории
+    saveWeater: (state, action: PayloadAction<currentWeather>) => {
       state.weatherData.push(action.payload);
     },
-    deleteCard: (
-      state: weatherInitialState,
-      action: PayloadAction<string>
-    ) =>{
+
+    deleteCard: (state: weatherInitialState, action: PayloadAction<string>) => {
       state.weatherData = state.weatherData.filter(
-        (Card)=> Card.id !== action.payload
+        card => card.id !== action.payload
       );
-    } ,
-    deleteCards: () => weatherInitialState,
-    deleteError: () => weatherInitialState,
+    },
+    setError(state, action: PayloadAction<undefined>) {
+      state.error = action.payload;
+    },
+    clearError(state) {
+      state.error = undefined
+    },
+
+//   deleteCardsAll(state: weatherInitialState) {
+//   state.weatherData = []
+// },
+    clearCurrentWeather(state) {
+    state.currentWeather = undefined;
   },
+  },
+
   selectors: {
-    person: (state: weatherInitialState) => state.weatherData
-  }
-})
+    currentWeather: (state: weatherInitialState) => state.currentWeather,
+    person: (state: weatherInitialState) => state.weatherData,
+  },
+});
 
-export const employeeSliceAction = weatherSlice.actions
-
-export const employeeSliceSelectors = weatherSlice.selectors
+export const employeeSliceAction = weatherSlice.actions;
+export const employeeSliceSelectors = weatherSlice.selectors;

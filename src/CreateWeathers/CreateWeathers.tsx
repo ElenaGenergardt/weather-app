@@ -1,49 +1,142 @@
-// // const weatherInitialState = {
-// // error: undefined.
-// // currentWeather: undefined,
-// // weatherData: []
-// // }
-
+import axios from "axios"
 import { CITY_FORM_VALUE } from "./types"
-import { useAppDispatch } from "store/hooks"
+import { useAppDispatch, useAppSelector } from "store/hooks"
 import { useFormik } from "formik"
 import * as Yup from "yup"
-import { FormStyle, InputContainer, Button, Input } from "./styles"
-import { employeeSliceAction } from "store/redux/weatherSlice/weatherSlice"
+import {
+  ButtonStyle,
+  FormStyle,
+  InputContainer,
+  OutputDiv,
+  CityName,
+  CelsiusTeitel,
+  CityCelsiusWrapper,
+  ImgWapper,
+  GetImg,
+  ButtonWrapper,
+  DivWrapper,
+  WidthButton
+} from "./styles"
+import { v4 } from "uuid"
+import { employeeSliceAction, weatherSlice } from "store/redux/weatherSlice/weatherSlice"
+import Button from "components/Button/Button"
+import { ErrorOutput } from "../ErrorOutput/ErrorOutput"
+import { currentWeather } from "Layout/types"
+import Input from "components/Input/Input"
+
+
 
 const validationSchema = Yup.object().shape({
   [CITY_FORM_VALUE.CITY]: Yup.string().required("Введите город"),
 })
+
 export default function CreateWeathers() {
+  const API_KEY = "d379bb13b3ab34d224e5961a0fbaf3d8"
+
   const dispatch = useAppDispatch()
+  const {currentWeather, error} = useAppSelector(state => state.WEATHER_CARD)
+
   const formik = useFormik({
     initialValues: {
       [CITY_FORM_VALUE.CITY]: "",
     },
     validationSchema,
     validateOnChange: false,
-    onSubmit: values => {
-      if (!values[CITY_FORM_VALUE.CITY].trim()) {
+    
+    onSubmit: async values => {
+
+      try {
+        const response = await axios.get(
+          "https://api.openweathermap.org/data/2.5/weather",
+          {
+            params: {
+              q: values[CITY_FORM_VALUE.CITY],
+              appid: API_KEY,
+              units: "metric",
+            },
+          },
+        )
+
+        const data = response.data
+
+        const CityData = {
+          id: v4(),
+          city: data.name,
+          celsius: data.main.temp,
+          icon: data.weather[0].icon, 
+        }
+
+        // Сохраняем только один объект
+        dispatch(employeeSliceAction.setCurrentWeather(CityData))
+      } catch (error: any) {
         alert("Пожалуйста, введите название города")
-        return
+        dispatch(employeeSliceAction.setError(error));
       }
-      dispatch(employeeSliceAction.setCity(values[CITY_FORM_VALUE.CITY]))
     },
   })
+  
+  const onDelete = (cityWeather: currentWeather) => {
+    if (!cityWeather.id) return;
+    dispatch(employeeSliceAction.deleteCard(cityWeather.id))
+    dispatch(employeeSliceAction.clearCurrentWeather())
+  }
+
+  const onSave = () => {
+  if (!currentWeather) return;
+  dispatch(employeeSliceAction.saveWeater(currentWeather));
+  dispatch(employeeSliceAction.clearCurrentWeather());
+  alert("Информация сохранена");
+};
+
+
   return (
     <FormStyle onSubmit={formik.handleSubmit}>
       <InputContainer>
-       <Input
-            id={CITY_FORM_VALUE.CITY}
-            name={CITY_FORM_VALUE.CITY}
-            placeholder="Enter city"
-            value={formik.values[CITY_FORM_VALUE.CITY]}
-            onChange={formik.handleChange}>
-         </Input>
-          <Button type="submit" name="Search">Search</Button>
-     </InputContainer>
+          <Input
+      id="cityId"
+      name={CITY_FORM_VALUE.CITY}
+      placeholder="Enter city"
+      label=""
+      value={formik.values[CITY_FORM_VALUE.CITY]}
+      onChange={formik.handleChange}
+    />
+        <ButtonStyle>
+          <Button type="submit" name={"Search"} />
+        </ButtonStyle>
+      </InputContainer>
+
+      
+
+      {/* Вывод одной карточки погоды */}
+      {currentWeather && (
+        <OutputDiv>
+          <DivWrapper>
+              <CityCelsiusWrapper>
+                <CelsiusTeitel>{Math.round(currentWeather.celsius)}°</CelsiusTeitel>
+                <CityName>{currentWeather.city}</CityName>
+              </CityCelsiusWrapper>
+              <ImgWapper>
+                <GetImg 
+                  src={`https://openweathermap.org/img/wn/${currentWeather.icon}@2x.png`}
+                  alt={`Погода в ${currentWeather.city}`}
+                />
+                <GetImg 
+                  src={`https://openweathermap.org/img/wn/${currentWeather.icon}@2x.png`}
+                  alt={`Погода в ${currentWeather.city}`}
+                />
+                <GetImg 
+                  src={`https://openweathermap.org/img/wn/${currentWeather.icon}@2x.png`}
+                  alt={`Погода в ${currentWeather.city}`}
+                />
+              </ImgWapper>
+          </DivWrapper>
+          <ButtonWrapper>
+            <WidthButton><Button type="button" name={"Save"} onClick={onSave} /></WidthButton>
+            <WidthButton><Button type="button" name={"Delete"} onClick={() => onDelete(currentWeather!)} /></WidthButton>
+          </ButtonWrapper>
+        </OutputDiv>
+      )}
+      {!error && <ErrorOutput/>}
     </FormStyle>
   )
 }
-
-

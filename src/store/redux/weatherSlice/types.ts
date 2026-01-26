@@ -1,9 +1,8 @@
-import { type currentWeather} from "../..//..//Layout/types"
+import { type currentWeather } from "../..//..//Layout/types"
 
+export interface weatherInitialState {
+  error: undefined;
+  currentWeather?: currentWeather // объект текущей погоды
+  weatherData: currentWeather []  // можно оставить для истории
 
-export interface weatherInitialState{
-    error: undefined,
-    currentWeather: undefined,
-    weatherData: currentWeather [],
-    city: string,
 }
