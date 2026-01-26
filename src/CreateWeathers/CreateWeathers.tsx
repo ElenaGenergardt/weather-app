@@ -1,4 +1,8 @@
-
+// // const weatherInitialState = {
+// // error: undefined.
+// // currentWeather: undefined,
+// // weatherData: []
+// // }
 
 import { CITY_FORM_VALUE } from "./types"
 import { useAppDispatch } from "store/hooks"

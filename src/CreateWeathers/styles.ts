@@ -24,7 +24,7 @@ background-color: #3f51b5;
 
 `;
 export const Input = styled.input`
-background-color:rgba (211, 211, 211, 1);
+background-color: #f5f5f580;
 caret-color: black;
 border-radius: 40px;
 height: 40px;
