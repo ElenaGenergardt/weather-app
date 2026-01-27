@@ -1,26 +1,83 @@
-import { useAppSelector } from "store/hooks";
+import { useAppDispatch, useAppSelector } from "store/hooks"
+import {
+  OutputWeathersWrapper,
+  WeatherCard,
+  WrapperButtonDeleteAll,
+} from "./styles"
+import {
+  ButtonWrapper,
+  CelsiusTeitel,
+  CityCelsiusWrapper,
+  CityName,
+  DivWrapper,
+  GetImg,
+  ImgWapper,
+  WidthButton,
+} from "../CreateWeathers/styles"
+import Button from "components/Button/Button"
 
-export default function outputWeathers() {
-  const weatherList = useAppSelector(
-    state => state.WEATHER_CARD.weatherData
-  );
+import { employeeSliceAction } from "store/redux/weatherSlice/weatherSlice"
 
-  if (!weatherList.length) {
-    return <p>Сохранённых городов нет</p>;
+export default function OutputWeathers() {
+  const dispatch = useAppDispatch()
+  const weatherList = useAppSelector(state => state.WEATHER_CARD.weatherData)
+
+  const onDelete = (idCard: string) => {
+    dispatch(employeeSliceAction.deleteCard(idCard))
+  }
+
+  const deleteAllCards = () => {
+    dispatch(employeeSliceAction.deleteCardsAll())
   }
 
   return (
-    <div>
+    <OutputWeathersWrapper>
       {weatherList.map(weather => (
-        <div key={weather.id}>
-          <h3>{weather.city}</h3>
-          <p>{Math.round(weather.celsius)}°C</p>
-          <img
-            src={`https://openweathermap.org/img/wn/${weather.icon}@2x.png`}
-            alt={weather.city}
-          />
-        </div>
+        <WeatherCard key={weather.id}>
+          <DivWrapper>
+            <CityCelsiusWrapper>
+              <CelsiusTeitel>{Math.round(weather.celsius)}°C</CelsiusTeitel>
+              <CityName>{weather.city}</CityName>
+            </CityCelsiusWrapper>
+
+            <ImgWapper>
+              <GetImg
+                src={`https://openweathermap.org/img/w/${weather.icon}.png`}
+                alt={weather.city}
+              />
+              <GetImg
+                src={`https://openweathermap.org/img/w/${weather.icon}.png`}
+                alt={weather.city}
+              />
+              <GetImg
+                src={`https://openweathermap.org/img/w/${weather.icon}.png`}
+                alt={weather.city}
+              />
+            </ImgWapper>
+          </DivWrapper>
+
+          <ButtonWrapper>
+            <WidthButton>
+              <Button
+                type="button"
+                name="Delete"
+                weatherB
+                onClick={() => onDelete(weather.id)}
+              />
+            </WidthButton>
+          </ButtonWrapper>
+        </WeatherCard>
       ))}
-    </div>
-  );
+      {weatherList.length >= 2 && (
+        <WrapperButtonDeleteAll>
+          <Button
+            type="button"
+            name="Delete all cards"
+        
+            onClick={deleteAllCards}
+          />
+        </WrapperButtonDeleteAll>
+      )}
+    </OutputWeathersWrapper>
+  )
 }
