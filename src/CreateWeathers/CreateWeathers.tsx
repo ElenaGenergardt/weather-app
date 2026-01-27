@@ -20,7 +20,7 @@ import {
 import { v4 } from "uuid"
 import {
   employeeSliceAction,
-  weatherSlice,
+ 
 } from "store/redux/weatherSlice/weatherSlice"
 import Button from "components/Button/Button"
 import { ErrorOutput } from "../ErrorOutput/ErrorOutput"
