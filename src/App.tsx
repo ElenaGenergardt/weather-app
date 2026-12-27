@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom"
+import { HashRouter, Route, Routes } from "react-router-dom"
 import { ROUTES } from "constants/routes"
 import Layout from "./Layout/Layout"
 import Home from "./Home/Home"

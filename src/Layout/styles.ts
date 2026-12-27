@@ -1,35 +1,39 @@
 import styled from "@emotion/styled";
-import bgImage from "..//assets/Вставленное изображение.png";
+import bgImage from "..//assets/bg-weather.png";
 import { NavLink, type NavLinkRenderProps } from "react-router-dom";
 
 export const LayoutWrapper = styled.div`
-   display: flex;
+  display: flex;
   flex-direction: column;
-  
+  min-height:100vh;
+  weight:100%;
   flex: 1;
   background-image: url(${bgImage});
   background-size: cover;
   background-position: center;
+  box-sizing: border-box;
 `;
 
-
-
 export const Header = styled.header`
-   display: flex;
+  display: flex;
   justify-content: space-between;
   width: 100%;
   height: 80px;
-  border-bottom: 2px solid black;
-  padding: 42px 84px;
+  border-bottom: 2px solid #D2D2D2;
+  padding: 20px 84px;
   background-color: #122D4D80;
-  border-color: #D2D2D2;
   color: white;
+  box-sizing: border-box;
+
+  @media (max-weight: 768px) {
+      padding: 15px 20px;
+      }
 `;
 
 export const Logo = styled.div`
-display: flex;
-align-items: center;
-justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   height: 100%;
   width: 80px;
   cursor: pointer;
@@ -42,6 +46,10 @@ export const NavigationContainer = styled.nav`
   gap: 63px;
   height: 100%;
   align-items: center;
+
+  @media (max-weight: 768px) {
+      gap: 20px;
+      }
  `;
 
 export const HeaderLink = styled(NavLink)`
@@ -49,6 +57,10 @@ export const HeaderLink = styled(NavLink)`
   font-weight: 200;
   text-decoration: none;
   color: white;
+
+  @media (max-weight: 600px) {
+      font-size: 16px;
+      }
 `;
 
 export const Main = styled.main`
@@ -57,8 +69,15 @@ export const Main = styled.main`
     /* justify-content: center; */
     align-items: center;
     gap: 60px;
-    padding: 140px;
+    padding: 80px 40px;
     flex: 1;
+    weight: 100%;
+    box-sizing: border-box;
+
+    @media (max-weight: 768px) {
+        padding: 30px 16px;
+        gap: 30px;
+        }
 `;
 
 
