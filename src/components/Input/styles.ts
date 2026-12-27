@@ -19,7 +19,12 @@ const generateInputBorder = (
   }
 }
 
-export const InputWrapper = styled.div``
+export const InputWrapper = styled.div`
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 550px;
+`
 
 export const InputLabel = styled.label`
   font-size: 16px;
@@ -30,11 +35,11 @@ export const InputComponent = styled.input<InputComponentProps>`
   background-color: #ffffff28;
   backdrop-filter: blur(16px);
   height: 48px;
-  width: 550px;
-  padding: 12px, 14px;
-  font-size: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px, 22px;
+  font-size: 18px;
   color: #fff;
-  border: none;
   outline: none;
 
   ${({ disabled, $error }) => generateInputBorder($error, disabled)};
@@ -45,6 +50,12 @@ export const InputComponent = styled.input<InputComponentProps>`
 
   &::placeholder {
     color: #ffffff;
+    font-size: 16px;
+  }
+
+@media (max-width: 600px) {
+    height: 44px;
+    padding: 10px 18px;
     font-size: 16px;
   }
 `

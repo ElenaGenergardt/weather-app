@@ -23,6 +23,7 @@ export const ButtonComponent = styled.button<ButtonComponentProps>`
   height: 50px;
   width: 100%;
   border-radius: 50px;
+  box-sizing: border-box;
 
   border: ${({ $weatherB }) => generateBorder($weatherB)};
 
@@ -46,5 +47,9 @@ export const ButtonComponent = styled.button<ButtonComponentProps>`
     /* Фон не меняется, остаётся прозрачным для weatherB */
     background-color: ${({ $weatherB, $isRed }) =>
       $weatherB ? "transparent" : $isRed ? "#ff6868ff" : "#4c84b7"};
+  }
+@media (max-width: 600px) {
+    height: 44px;
+    font-size: 16px;
   }
 `;

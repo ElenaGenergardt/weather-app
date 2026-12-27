@@ -6,7 +6,7 @@ export const LayoutWrapper = styled.div`
   display: flex;
   flex-direction: column;
   min-height:100vh;
-  weight:100%;
+  width:100%;
   flex: 1;
   background-image: url(${bgImage});
   background-size: cover;
@@ -25,7 +25,7 @@ export const Header = styled.header`
   color: white;
   box-sizing: border-box;
 
-  @media (max-weight: 768px) {
+  @media (max-width: 768px) {
       padding: 15px 20px;
       }
 `;
@@ -47,7 +47,7 @@ export const NavigationContainer = styled.nav`
   height: 100%;
   align-items: center;
 
-  @media (max-weight: 768px) {
+  @media (max-width: 768px) {
       gap: 20px;
       }
  `;
@@ -58,7 +58,7 @@ export const HeaderLink = styled(NavLink)`
   text-decoration: none;
   color: white;
 
-  @media (max-weight: 600px) {
+  @media (max-width: 600px) {
       font-size: 16px;
       }
 `;
@@ -71,10 +71,10 @@ export const Main = styled.main`
     gap: 60px;
     padding: 80px 40px;
     flex: 1;
-    weight: 100%;
+    width: 100%;
     box-sizing: border-box;
 
-    @media (max-weight: 768px) {
+    @media (max-width: 768px) {
         padding: 30px 16px;
         gap: 30px;
         }

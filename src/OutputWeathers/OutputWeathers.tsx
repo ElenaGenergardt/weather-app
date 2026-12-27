@@ -1,5 +1,5 @@
 import ImgSunrise from "..//assets/23.png"
-import ImgSunset from "..//assets/закат.png"
+import ImgSunset from "..//assets/sunset.png"
 import { useAppDispatch, useAppSelector } from "store/hooks"
 import {
   OutputWeathersWrapper,
@@ -27,7 +27,7 @@ import Button from "components/Button/Button"
 
 import { employeeSliceAction } from "store/redux/weatherSlice/weatherSlice"
 
-export default function OutputWeathers() {
+export default function outputWeathers() {
    const formatTime = (timestamp: number) =>
     new Date(timestamp * 1000).toLocaleTimeString("ru-RU", {
       hour: "2-digit",

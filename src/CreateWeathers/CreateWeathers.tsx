@@ -1,5 +1,5 @@
 import ImgSunrise from "..//assets/23.png"
-import ImgSunset from "..//assets/закат.png"
+import ImgSunset from "..//assets/sunset.png"
 
 import axios from "axios"
 import { CITY_FORM_VALUE } from "./types"
@@ -57,7 +57,7 @@ export default function CreateWeathers() {
     validationSchema,
     validateOnChange: false,
 
-    onSubmit: async values => {
+    onSubmit: async (values, { resetForm }) => {
       try {
         const response = await axios.get(
           "https://api.openweathermap.org/data/2.5/weather",
@@ -91,6 +91,7 @@ export default function CreateWeathers() {
 
         // Сохраняем только один объект
         dispatch(employeeSliceAction.setCurrentWeather(CityData))
+        resetForm()
       } catch (error: any) {
         if (error === "ValidationError") {
           alert(error.message)
@@ -113,12 +114,14 @@ export default function CreateWeathers() {
     if (!cityWeather.id) return
     dispatch(employeeSliceAction.deleteCard(cityWeather.id))
     dispatch(employeeSliceAction.clearCurrentWeather())
+    formik.resetForm()
   }
 
   const onSave = () => {
     if (!currentWeather) return
     dispatch(employeeSliceAction.saveWeater(currentWeather))
     dispatch(employeeSliceAction.clearCurrentWeather())
+    formik.resetForm()
     setTimeout(() => {
       (alert("Информация сохранена"), 0)
     })
@@ -153,15 +156,15 @@ export default function CreateWeathers() {
             </CityCelsiusWrapper>
             <ImgWapper>
               <GetImg
-                src={`http://openweathermap.org/img/w/${currentWeather.icon}.png`}
+                src={`https://openweathermap.org/img/w/${currentWeather.icon}.png`}
                 alt={`Погода в ${currentWeather.city}`}
               />
               <GetImg
-                src={`http://openweathermap.org/img/w/${currentWeather.icon}.png`}
+                src={`https://openweathermap.org/img/w/${currentWeather.icon}.png`}
                 alt={`Погода в ${currentWeather.city}`}
               />
               <GetImg
-                src={`http://openweathermap.org/img/w/${currentWeather.icon}.png`}
+                src={`https://openweathermap.org/img/w/${currentWeather.icon}.png`}
                 alt={`Погода в ${currentWeather.city}`}
               />
             </ImgWapper>
