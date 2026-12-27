@@ -311,6 +311,7 @@ width: 146px;
   height: 50px;
   width: 100%;
   border-radius: 50px;
+  box-sizing: border-box;
 
   border: ${({$weatherB:n})=>uz(n)};
 
@@ -330,6 +331,10 @@ width: 146px;
     
     /* Фон не меняется, остаётся прозрачным для weatherB */
     background-color: ${({$weatherB:n,$isRed:l})=>n?"transparent":l?"#ff6868ff":"#4c84b7"};
+  }
+@media (max-width: 600px) {
+    height: 44px;
+    font-size: 16px;
   }
 `;function mr({name:n,type:l="button",onClick:r,isRed:u=!1,isDisabled:s=!1,weatherB:o=!1}){return $.jsx(sz,{type:l,onClick:r,disabled:s,$isRed:u,$weatherB:o,className:"button_component",children:n})}const cz=me.div`
   max-width: fit-content;
@@ -358,18 +363,23 @@ width: 146px;
   
 `,hz=me.div`
   width: 155px;
-`;function pz(){const n=hh(),l=ph(u=>u.WEATHER_CARD.error),r=()=>{n(na.clearError()),alert("Ошибка удалена успешно")};return l?$.jsxs(cz,{children:[$.jsxs(oz,{children:[$.jsx(fz,{children:"API Error"}),$.jsx(dz,{children:l})]}),$.jsx(hz,{children:$.jsx(mr,{type:"button",name:"Delete",onClick:r,weatherB:!0})})]}):null}const mz=(n,l)=>l?"#acacacff":n?"#ff6868ff":"#3f3f3f",yz=me.div``,gz=me.label`
+`;function pz(){const n=hh(),l=ph(u=>u.WEATHER_CARD.error),r=()=>{n(na.clearError()),alert("Ошибка удалена успешно")};return l?$.jsxs(cz,{children:[$.jsxs(oz,{children:[$.jsx(fz,{children:"API Error"}),$.jsx(dz,{children:l})]}),$.jsx(hz,{children:$.jsx(mr,{type:"button",name:"Delete",onClick:r,weatherB:!0})})]}):null}const mz=(n,l)=>l?"#acacacff":n?"#ff6868ff":"#3f3f3f",yz=me.div`
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 550px;
+`,gz=me.label`
   font-size: 16px;
   color: hsl(0, 0%, 44%);
 `,vz=me.input`
   background-color: #ffffff28;
   backdrop-filter: blur(16px);
   height: 48px;
-  width: 550px;
-  padding: 12px, 14px;
-  font-size: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px, 22px;
+  font-size: 18px;
   color: #fff;
-  border: none;
   outline: none;
 
   ${({disabled:n,$error:l})=>mz(l,n)};
@@ -380,6 +390,12 @@ width: 146px;
 
   &::placeholder {
     color: #ffffff;
+    font-size: 16px;
+  }
+
+@media (max-width: 600px) {
+    height: 44px;
+    padding: 10px 18px;
     font-size: 16px;
   }
 `,bz=me.div`
