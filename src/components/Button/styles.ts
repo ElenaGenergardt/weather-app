@@ -26,7 +26,7 @@ export const ButtonComponent = styled.button<ButtonComponentProps>`
 
   border: ${({ $weatherB }) => generateBorder($weatherB)};
 
-  background-color: ${({ $isRed, $weatherB, disabled }) =>
+  background-color: ${({ $isRed, disabled, $weatherB }) =>
     generateButtonColor($isRed, disabled, $weatherB)};
 
   color: #ffffff;
@@ -44,7 +44,7 @@ export const ButtonComponent = styled.button<ButtonComponentProps>`
       $weatherB && !disabled ? "border: 1px solid #6b9eeb;" : ""}
     
     /* Фон не меняется, остаётся прозрачным для weatherB */
-    background-color: ${({ $weatherB, $isRed, disabled }) =>
+    background-color: ${({ $weatherB, $isRed }) =>
       $weatherB ? "transparent" : $isRed ? "#ff6868ff" : "#4c84b7"};
   }
 `;

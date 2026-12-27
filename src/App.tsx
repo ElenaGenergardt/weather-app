@@ -9,7 +9,7 @@ import CreateWeathers from "./CreateWeathers/CreateWeathers"
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Layout>
         <Routes>
           <Route path={ROUTES.ERROROUTPUT} element="Page Not Found" />
@@ -18,7 +18,7 @@ function App() {
           <Route path={ROUTES.CREATWEATHERS} element={<CreateWeathers/>}/>
         </Routes>
       </Layout>
-    </BrowserRouter>
+    </HashRouter>
   )
 
 }

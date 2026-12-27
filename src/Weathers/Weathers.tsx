@@ -1,5 +1,5 @@
 
-import OutputWeathers from '../outputWeathers/OutputWeathers'
+import OutputWeathers from '../outputWeathers/outputWeathers'
 
 export default function Weathers() {
     return(
