@@ -7,7 +7,7 @@ const generateButtonColor = (
   weatherB?: boolean
 ) => {
   if (disabled) return "#acacacff";
-  if (weatherB) return "transparent"; // фон для weatherB всегда прозрачный
+  if (weatherB) return "transparent";
   if (isRed) return "#fc3333ff";
   return "#3678B4";
 };

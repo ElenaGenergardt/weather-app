@@ -35,7 +35,7 @@ import { currentWeather } from "Layout/types"
 import Input from "components/Input/Input"
 
 const validationSchema = Yup.object().shape({
-  [CITY_FORM_VALUE.CITY]: Yup.string().required("Введите город").trim(),
+  [CITY_FORM_VALUE.CITY]: Yup.string().required("Stadt eingeben…").trim(),
 })
 
 export default function CreateWeathers() {
@@ -89,7 +89,7 @@ export default function CreateWeathers() {
           humidity: data.main.humidity,
         }
 
-        // Сохраняем только один объект
+
         dispatch(employeeSliceAction.setCurrentWeather(CityData))
         resetForm()
       } catch (error: any) {
@@ -123,7 +123,7 @@ export default function CreateWeathers() {
     dispatch(employeeSliceAction.clearCurrentWeather())
     formik.resetForm()
     setTimeout(() => {
-      (alert("Информация сохранена"), 0)
+      (alert("Die Informationen wurden gespeichert"), 0)
     })
   }
 
@@ -157,15 +157,15 @@ export default function CreateWeathers() {
             <ImgWapper>
               <GetImg
                 src={`https://openweathermap.org/img/w/${currentWeather.icon}.png`}
-                alt={`Погода в ${currentWeather.city}`}
+                alt={`Wetter in  ${currentWeather.city}`}
               />
               <GetImg
                 src={`https://openweathermap.org/img/w/${currentWeather.icon}.png`}
-                alt={`Погода в ${currentWeather.city}`}
+                alt={`Wetter in  ${currentWeather.city}`}
               />
               <GetImg
                 src={`https://openweathermap.org/img/w/${currentWeather.icon}.png`}
-                alt={`Погода в ${currentWeather.city}`}
+                alt={`Wetter in  ${currentWeather.city}`}
               />
             </ImgWapper>
           </DivWrapper>

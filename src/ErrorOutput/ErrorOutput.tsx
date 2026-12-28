@@ -10,7 +10,7 @@ export function ErrorOutput() {
 
   const handleDeleteError = () => {
     dispatch(employeeSliceAction.clearError());
-    alert("Ошибка удалена успешно");
+    alert("Fehlermeldung erfolgreich entfernt");
   };
 
   if (!error) return null;
